@@ -190,13 +190,13 @@ export default function TripDetail() {
 
       {/* MAIN CONTENT */}
       <section className="py-14">
-        <div className="max-w-[1440px] mx-auto px-5 lg:px-20 grid lg:grid-cols-3 gap-12">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-20 grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* LEFT — content */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             {/* Sobre */}
             <Block>
               <h2 className="font-display text-[30px] text-text-main mb-4">Sobre este viaje</h2>
-              <p className="text-text-sec leading-relaxed whitespace-pre-line">
+              <p className="text-text-sec leading-relaxed whitespace-pre-line break-words">
                 {trip.long_description || trip.description}
               </p>
             </Block>
@@ -298,7 +298,7 @@ export default function TripDetail() {
           </div>
 
           {/* RIGHT — sticky aside */}
-          <aside className="lg:sticky lg:top-28 self-start">
+          <aside className="lg:sticky lg:top-28 self-start min-w-0">
             <div className="bg-white border border-[#E8E6E0] rounded-3xl p-5 space-y-5 shadow-soft">
               {/* Cupo */}
               <div className="bg-[#FFF1E4] border border-orange-200 rounded-2xl p-5">
@@ -447,7 +447,7 @@ function IncludeRow({ icon, title, desc, items, small = false, noBullet = false 
           <Icon size={18} />
         </div>
       )}
-      <div>
+      <div className="flex-1 min-w-0 break-words">
         <div className={`font-display text-text-main ${small ? "text-base" : "text-[19px]"}`}>{title}</div>
         {desc && <div className="text-[13px] text-text-sec mt-1 leading-relaxed">{desc}</div>}
         {items?.length > 0 && (
