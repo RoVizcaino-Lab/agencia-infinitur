@@ -78,7 +78,7 @@ export default function Contact() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4" data-testid="contact-other-ways">
             <Item icon={WhatsAppGlyph} label="WhatsApp" value={WA_DISPLAY} href={waLink(WA_MESSAGES.navbar)} />
             {/* <wbr>: on narrow cards break at the @ instead of mid-word */}
-            <Item icon={Mail} label="Email" value={<>viajes<wbr />@infinitur.com</>} href="mailto:viajes@infinitur.com" />
+            <Item icon={Mail} label="Email" value={<>contacto<wbr />@infinitur.com</>} href="mailto:contacto@infinitur.com" />
             <Item icon={Phone} label="Teléfono" value={WA_DISPLAY} href={`tel:+52${WA_DISPLAY.replace(/\s+/g, "")}`} />
             <Item icon={MapPin} label="Base" value="Ciudad de México, México" />
           </div>

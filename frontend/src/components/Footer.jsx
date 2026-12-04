@@ -72,8 +72,17 @@ export default function Footer() {
         <FooterCol title="CONÓCENOS" items={conocenos} />
         <FooterCol title="LO QUE DEBES SABER" items={debesSaber} />
       </div>
-      <div className="border-t border-white/10 py-6 text-center text-[15px] text-white/40">
-        © {new Date().getFullYear()} INFINITUR · Tours en grupos pequeños · viajesinfinitur.com
+      <div className="border-t border-white/10 py-6 px-5 text-center text-[15px] text-white/40 space-y-2">
+        <div>
+          <Link
+            to="/aviso-de-privacidad"
+            data-testid="footer-privacy-link"
+            className="text-white/70 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
+          >
+            Aviso de privacidad
+          </Link>
+        </div>
+        <div>© {new Date().getFullYear()} INFINITUR · ¡El viaje de los viajes! · infinitur.com</div>
       </div>
     </footer>
   );

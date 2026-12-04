@@ -13,6 +13,7 @@ import Gallery from "@/pages/Gallery";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import FAQ from "@/pages/FAQ";
+import PrivacyNotice from "@/pages/PrivacyNotice";
 import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import "@/App.css";
@@ -46,6 +47,7 @@ function App() {
           <Route path="/conocenos" element={<PublicShell><About /></PublicShell>} />
           <Route path="/lo-que-debes-saber" element={<PublicShell><FAQ /></PublicShell>} />
           <Route path="/contactanos" element={<PublicShell><Contact /></PublicShell>} />
+          <Route path="/aviso-de-privacidad" element={<PublicShell><PrivacyNotice /></PublicShell>} />
 
           {/* Legacy routes (kept for backwards compat — redirect to new ones) */}
           <Route path="/viajes" element={<Navigate to="/destinos" replace />} />

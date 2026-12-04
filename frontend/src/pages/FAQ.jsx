@@ -129,7 +129,7 @@ function waBannerMsg(tab) {
 function ReservarPanel() {
   const cards = [
     { title: "Efectivo", desc: "Con cita en el punto de venta u oficina de Viajes Infinitur." },
-    { title: "Depósito o transferencia", desc: "Envía tu comprobante a viajes@infinitur.com" },
+    { title: "Depósito o transferencia", desc: "Envía tu comprobante a contacto@infinitur.com" },
     { title: "Tarjeta de crédito", desc: "Con cita en el punto de venta u oficina de Viajes Infinitur." },
     { title: "Tiempo mínimo", desc: "1 sem. viajes cortos · 2 sem. largos · 1 mes internacionales." },
   ];
@@ -187,7 +187,7 @@ function SeguroPanel() {
         <AlertCircle size={18} className="text-orange-600 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-text-main leading-relaxed">
           <strong>Importante:</strong> El seguro incluido en Infinitur solo ampara accidentes dentro del autobús.
-          El Seguro April con cobertura completa es adicional y opcional. Para contratarlo escríbenos por WhatsApp o a <span className="font-semibold">viajes@infinitur.com</span>.
+          El Seguro April con cobertura completa es adicional y opcional. Para contratarlo escríbenos por WhatsApp o a <span className="font-semibold">contacto@infinitur.com</span>.
         </p>
       </div>
     </PanelLayout>
