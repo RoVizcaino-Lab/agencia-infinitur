@@ -23,10 +23,10 @@ export default function PrivacyNotice() {
       <section className="pt-32 pb-10 text-center">
         <div className="max-w-3xl mx-auto px-5">
           <div className="text-xs uppercase tracking-[0.25em] text-orange-500 font-bold mb-4">Legal</div>
-          <h1 className="font-display text-5xl sm:text-6xl text-text-main leading-[1.05] tracking-tight mb-5">
+          <h1 className="font-display text-[44px] md:text-[55px] text-text-main leading-[1.05] tracking-tight mb-5">
             Aviso de privacidad
           </h1>
-          <p className="text-text-sec text-lg">
+          <p className="text-text-sec text-lg md:text-[16px]">
             Cómo tratamos y protegemos tus datos personales.
           </p>
         </div>
@@ -34,10 +34,10 @@ export default function PrivacyNotice() {
 
       <div className="max-w-[860px] mx-auto px-5"><hr className="border-[#E8E6E0]" /></div>
 
-      <article className="max-w-[860px] mx-auto px-5 pt-10 space-y-12 text-[17px] leading-relaxed text-text-main/90">
+      <article className="max-w-[860px] mx-auto px-5 pt-10 space-y-12 text-[14px] leading-relaxed text-text-main/90">
         <Section n="I" title="Identidad">
           <p>
-            La razón social Marco Iván Rodríguez León y nombre comercial <strong className="text-text-main">Viajes Infinitur</strong>,
+            El nombre comercial <strong className="text-text-main">Viajes Infinitur</strong>, razón social Marco Iván Rodríguez León,
             con domicilio para oír y recibir notificaciones en Calle Abasolo 193, int. 1, colonia Del Carmen, alcaldía Coyoacán,
             código postal 04100, Ciudad de México, es responsable del tratamiento de los datos personales proporcionados, los
             cuales serán protegidos de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los
@@ -196,7 +196,7 @@ function Section({ n, title, id, children }) {
   return (
     <section id={id} className="space-y-4 scroll-mt-24">
       <div className="text-xs uppercase tracking-[0.25em] text-orange-500 font-bold">Apartado {n}</div>
-      <h2 className="font-display text-2xl sm:text-3xl text-text-main leading-tight">{title}</h2>
+      <h2 className="font-display text-[20px] md:text-[27px] text-text-main leading-tight">{title}</h2>
       {children}
     </section>
   );
