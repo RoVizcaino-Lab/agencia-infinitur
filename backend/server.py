@@ -471,6 +471,49 @@ async def admin_delete_video(vid: str, user: dict = Depends(get_current_admin)):
     return {"ok": True}
 
 
+# --- Home page images (Hero + "Cómo viajamos") ---
+# One document in db.site_settings. Each slot holds an /api/files/<id> URL, or "" = use the
+# built-in default photo the frontend ships with. Slots are updated one at a time so a stale
+# admin tab can never overwrite the other slots.
+HOME_IMAGE_SLOTS = {"hero": 3, "como_viajamos": 4}
+
+
+class HomeImageSlotInput(BaseModel):
+    url: str = ""
+
+
+async def _get_home_images() -> dict:
+    doc = await db.site_settings.find_one({"id": "home_images"}, {"_id": 0}) or {}
+    out = {}
+    for section, n in HOME_IMAGE_SLOTS.items():
+        vals = list(doc.get(section) or [])[:n]
+        out[section] = vals + [""] * (n - len(vals))
+    return out
+
+
+@api_router.get("/site/home-images")
+async def get_home_images():
+    return await _get_home_images()
+
+
+@api_router.put("/admin/site/home-images/{section}/{index}")
+async def admin_set_home_image(section: str, index: int, data: HomeImageSlotInput,
+                               user: dict = Depends(get_current_admin)):
+    if section not in HOME_IMAGE_SLOTS or not (0 <= index < HOME_IMAGE_SLOTS[section]):
+        raise HTTPException(404, "Espacio de imagen no encontrado")
+    url = data.url.strip()
+    if url and not url.startswith("/api/files/"):
+        raise HTTPException(400, "Sube la imagen desde el panel")
+    current = await _get_home_images()
+    current[section][index] = url
+    await db.site_settings.update_one(
+        {"id": "home_images"},
+        {"$set": {section: current[section], "updated_at": datetime.now(timezone.utc).isoformat()}},
+        upsert=True,
+    )
+    return current
+
+
 # --- Upload & file serving ---
 @api_router.post("/admin/upload")
 async def admin_upload(file: UploadFile = File(...), user: dict = Depends(get_current_admin)):

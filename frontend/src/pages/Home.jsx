@@ -8,6 +8,7 @@ import TripCard from "@/components/TripCard";
 import { waLink, WA_MESSAGES, WA_DISPLAY } from "@/lib/whatsapp";
 import WhatsAppGlyph from "@/components/WhatsAppGlyph";
 import { parseDate } from "@/lib/utils";
+import { withDefaults } from "@/lib/homeImages";
 
 const fmtMoney = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(n);
 const fmtRange = (s, e) => {
@@ -20,30 +21,21 @@ const fmtRange = (s, e) => {
   return `${a.toLocaleDateString("es-MX", opts)} – ${b.toLocaleDateString("es-MX", opts)}`;
 };
 
-const HERO_PHOTOS = [
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/hvqau9qy_Hero%20Img_1.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/3cltp27h_Hero%20Img_2.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/wpl21vgg_Hero%20Img_3.jpg",
-];
-
-const MANIFIESTO_GRID = [
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/do654mne_Como%20Viajamos_1b.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/1m3n7mdm_Como%20Viajamos_2.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/dmsqkuk5_Como%20Viajamos_3.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/4jmekd58_Como%20Viajamos_4.jpg",
-];
-
 export default function Home() {
   const [destacados, setDestacados] = useState([]);
   const [featuredLoaded, setFeaturedLoaded] = useState(false);
   const [videos, setVideos] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
+  // Hero + "Cómo viajamos" photos (replaceable in Admin → Inicio). null until loaded, so the
+  // original photos don't flash before the admin's replacements.
+  const [photos, setPhotos] = useState(null);
 
   useEffect(() => {
     api.get("/trips?featured=true").then((r) => setDestacados(
       [...r.data].sort((a, b) => parseDate(a.start_date || 0) - parseDate(b.start_date || 0)).slice(0, 4)
     )).finally(() => setFeaturedLoaded(true));
     api.get("/videos").then((r) => setVideos(r.data.slice(0, 3))).catch(() => setVideos([]));
+    api.get("/site/home-images").then((r) => setPhotos(withDefaults(r.data))).catch(() => setPhotos(withDefaults(null)));
     api.get("/testimonials").then((r) => setTestimonials(r.data)).catch(() => setTestimonials([]));
   }, []);
 
@@ -75,11 +67,11 @@ export default function Home() {
           </div>
           {/* Below lg: 2 columns, 231px tall; the 3rd photo spans the full width of its own row.
               lg+: 27fr photo columns are 8% wider than the old 1fr-of-5 (+20%, then -10%) and keep the old 11:16 shape */}
-          {HERO_PHOTOS.map((src, i) => (
-            <div key={src} className={`rounded-2xl overflow-hidden shadow-floating h-[231px] lg:h-auto lg:aspect-[11/16] ${
+          {[0, 1, 2].map((i) => (
+            <div key={i} className={`rounded-2xl overflow-hidden shadow-floating bg-[#E8E6E0] h-[231px] lg:h-auto lg:aspect-[11/16] ${
               i === 2 ? "col-span-2 lg:col-span-1" : ""
             }`}>
-              <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
+              {photos && <img src={resolveImage(photos.hero[i])} alt="" className="w-full h-full object-cover" />}
             </div>
           ))}
         </div>
@@ -138,9 +130,9 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-0 mt-12">
-            {MANIFIESTO_GRID.map((src, i) => (
-              <div key={src + i} className="h-[420px] overflow-hidden">
-                <img src={src} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-[420px] overflow-hidden bg-[#E8E6E0]">
+                {photos && <img src={resolveImage(photos.como_viajamos[i])} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />}
               </div>
             ))}
           </div>

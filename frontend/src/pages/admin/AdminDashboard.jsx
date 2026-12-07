@@ -7,11 +7,13 @@ import AdminGallery from "./AdminGallery";
 import AdminTestimonials from "./AdminTestimonials";
 import AdminFAQ from "./AdminFAQ";
 import AdminVideos from "./AdminVideos";
-import { LogOut, Plane, Inbox, Image as ImageIcon, Quote, ExternalLink, HelpCircle, PlayCircle } from "lucide-react";
+import AdminHomeImages from "./AdminHomeImages";
+import { LogOut, Plane, Inbox, Image as ImageIcon, Quote, ExternalLink, HelpCircle, PlayCircle, Home } from "lucide-react";
 
 const TABS = [
   { key: "trips", label: "Viajes", icon: Plane, comp: AdminTrips },
   { key: "reservations", label: "Reservas", icon: Inbox, comp: AdminReservations },
+  { key: "home", label: "Inicio", icon: Home, comp: AdminHomeImages },
   { key: "gallery", label: "Galería", icon: ImageIcon, comp: AdminGallery },
   { key: "videos", label: "Videos", icon: PlayCircle, comp: AdminVideos },
   { key: "testimonials", label: "Testimonios", icon: Quote, comp: AdminTestimonials },
