@@ -471,11 +471,11 @@ async def admin_delete_video(vid: str, user: dict = Depends(get_current_admin)):
     return {"ok": True}
 
 
-# --- Home page images (Hero + "Cómo viajamos") ---
+# --- Site cover photos: Home Hero, Home "Cómo viajamos", Conócenos "¡Somos Infinitur!" + founder ---
 # One document in db.site_settings. Each slot holds an /api/files/<id> URL, or "" = use the
 # built-in default photo the frontend ships with. Slots are updated one at a time so a stale
 # admin tab can never overwrite the other slots.
-HOME_IMAGE_SLOTS = {"hero": 3, "como_viajamos": 4}
+HOME_IMAGE_SLOTS = {"hero": 3, "como_viajamos": 4, "conocenos": 3, "fundador": 1}
 
 
 class HomeImageSlotInput(BaseModel):

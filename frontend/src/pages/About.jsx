@@ -1,18 +1,12 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star } from "lucide-react";
 import WhatsAppGlyph from "@/components/WhatsAppGlyph";
 import { TRIP_TYPES, TRIP_TYPE_DESCRIPTIONS } from "@/lib/tripStyle";
 import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
 import useScrollToHash from "@/lib/useScrollToHash";
-
-const COLLAGE = [
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/oh5y7bg7_Conocenos_1.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/drny2p54_Conocenos_2.jpg",
-  "https://customer-assets-gfyr7b9c.emergentagent.net/job_grupos-expedicion/artifacts/rbp3latd_Conocenos_3.jpg",
-];
-
-const FOUNDER_PHOTO =
-  "https://customer-assets.emergentagent.com/job_grupos-expedicion/artifacts/4rw8xqhn_Infinitur%20Im%C3%A1genes_Con%C3%B3cenos_1.jpg";
+import api, { resolveImage } from "@/lib/api";
+import { withDefaults } from "@/lib/homeImages";
 
 const DIFERENCIAS = [
   {
@@ -41,6 +35,16 @@ export default function About() {
   // Footer links: /conocenos#historia, #filosofia, #modalidades
   useScrollToHash();
 
+  // "¡Somos Infinitur!" collage + founder photo (replaceable in Admin → Portadas). null until
+  // loaded, so the original photos don't flash before the admin's replacements.
+  const [photos, setPhotos] = useState(null);
+  useEffect(() => {
+    api.get("/site/home-images")
+      .then((r) => setPhotos(withDefaults(r.data)))
+      .catch(() => setPhotos(withDefaults(null)));
+  }, []);
+  const collage = photos?.conocenos;
+
   return (
     <div data-testid="about-page" className="bg-white">
       {/* HERO — colectivo de viajeros ("¡Somos Infinitur!") */}
@@ -68,15 +72,15 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 h-[340px] sm:h-[420px]">
-            <div className="rounded-xl overflow-hidden">
-              <img src={COLLAGE[0]} alt="Viajeros Infinitur" loading="lazy" className="w-full h-full object-cover" />
+            <div className="rounded-xl overflow-hidden bg-[#E8E6E0]">
+              {collage && <img src={resolveImage(collage[0])} alt="Viajeros Infinitur" className="w-full h-full object-cover" />}
             </div>
             <div className="grid grid-rows-2 gap-3">
-              <div className="rounded-xl overflow-hidden">
-                <img src={COLLAGE[1]} alt="Grupo Infinitur en ruta" loading="lazy" className="w-full h-full object-cover" />
+              <div className="rounded-xl overflow-hidden bg-[#E8E6E0]">
+                {collage && <img src={resolveImage(collage[1])} alt="Grupo Infinitur en ruta" className="w-full h-full object-cover" />}
               </div>
-              <div className="rounded-xl overflow-hidden">
-                <img src={COLLAGE[2]} alt="Comunidad Infinitur" loading="lazy" className="w-full h-full object-cover" />
+              <div className="rounded-xl overflow-hidden bg-[#E8E6E0]">
+                {collage && <img src={resolveImage(collage[2])} alt="Comunidad Infinitur" className="w-full h-full object-cover" />}
               </div>
             </div>
           </div>
@@ -87,16 +91,16 @@ export default function About() {
       <section id="filosofia" className="bg-[#F5F2EC] py-16 lg:py-20 scroll-mt-20">
         <div className="max-w-[1440px] mx-auto px-5 lg:px-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-4">
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-soft">
-              <img src={FOUNDER_PHOTO} alt="Sir Marinerus, fundador de Infinitur" loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover" />
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-soft bg-[#E8E6E0]">
+              {photos && <img src={resolveImage(photos.fundador[0])} alt="Sir Marinerus, fundador de Infinitur" loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover" />}
               <div className="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur px-5 py-4 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center flex-shrink-0">
                   <Star size={15} fill="currentColor" />
                 </span>
                 <div>
                   <div className="font-display text-[19px] text-text-main font-bold leading-tight">Sir Marinerus</div>
-                  <div className="text-[12px] text-text-sec">Fundador – 10 años guiando</div>
+                  <div className="text-[12px] text-text-sec">Fundador – 20 años guiando</div>
                 </div>
               </div>
             </div>

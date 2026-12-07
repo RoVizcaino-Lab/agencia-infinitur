@@ -13,7 +13,7 @@ import { LogOut, Plane, Inbox, Image as ImageIcon, Quote, ExternalLink, HelpCirc
 const TABS = [
   { key: "trips", label: "Viajes", icon: Plane, comp: AdminTrips },
   { key: "reservations", label: "Reservas", icon: Inbox, comp: AdminReservations },
-  { key: "home", label: "Inicio", icon: Home, comp: AdminHomeImages },
+  { key: "home", label: "Portadas", icon: Home, comp: AdminHomeImages },
   { key: "gallery", label: "Galería", icon: ImageIcon, comp: AdminGallery },
   { key: "videos", label: "Videos", icon: PlayCircle, comp: AdminVideos },
   { key: "testimonials", label: "Testimonios", icon: Quote, comp: AdminTestimonials },

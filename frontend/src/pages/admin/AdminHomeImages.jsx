@@ -7,17 +7,31 @@ import { Upload, Loader2, RotateCcw } from "lucide-react";
 const SECTIONS = [
   {
     key: "hero",
-    title: "Portada (Hero)",
+    title: "Inicio · Portada (Hero)",
     help: "Las 3 fotos verticales junto a “¡El viaje de los viajes!”. Usa fotos verticales (aprox. 11:16).",
     aspect: "aspect-[11/16]",
     grid: "grid-cols-2 sm:grid-cols-3",
   },
   {
     key: "como_viajamos",
-    title: "Cómo viajamos",
+    title: "Inicio · Cómo viajamos",
     help: "Las 4 fotos de la franja “No vendemos paquetes. Compartimos caminos.”. Se recortan en vertical.",
     aspect: "aspect-[3/4]",
     grid: "grid-cols-2 sm:grid-cols-4",
+  },
+  {
+    key: "conocenos",
+    title: "Conócenos · ¡Somos Infinitur!",
+    help: "Las 3 fotos junto a “Un colectivo de viajeros de verdad”. La foto 1 es la alta de la izquierda; la 2 y la 3 van una sobre otra a la derecha.",
+    aspect: "aspect-[4/5]",
+    grid: "grid-cols-2 sm:grid-cols-3",
+  },
+  {
+    key: "fundador",
+    title: "Conócenos · Foto del fundador",
+    help: "La foto de Sir Marinerus en “Nuestra filosofía y quién te guía”. Vertical (4:5); la parte de abajo queda tapada por su nombre.",
+    aspect: "aspect-[4/5]",
+    grid: "grid-cols-2 sm:grid-cols-3",
   },
 ];
 
@@ -32,7 +46,7 @@ export default function AdminHomeImages() {
 
   return (
     <div data-testid="admin-home-images">
-      <h2 className="font-heading text-3xl text-ink mb-2">Fotos de la página de inicio</h2>
+      <h2 className="font-heading text-3xl text-ink mb-2">Fotos de Portada del Sitio</h2>
       <p className="text-ink/60 mb-8 text-sm max-w-2xl">
         Al subir una foto, <strong>reemplaza de inmediato</strong> a la que se ve en el sitio. Formatos: JPG, PNG o WEBP, máx. 8 MB.
       </p>
